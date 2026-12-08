@@ -1,0 +1,27 @@
+# Quadlet rootless: ~/.config/containers/systemd/transcripcion.container
+# Luego: systemctl --user daemon-reload && systemctl --user start transcripcion
+[Unit]
+Description=Transcripcion de audio (faster-whisper)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=transcripcion
+Image=localhost/transcripcion:latest
+PublishPort=8010:8000
+Volume=transcripcion-modelos:/modelos
+Tmpfs=/tmp/subidas:size=256m,mode=1777
+Environment=HOSTS_PERMITIDOS=192.168.127.130
+Environment=WHISPER_MODEL=small
+Environment=WHISPER_COMPUTE_TYPE=int8
+Environment=WHISPER_CPU_THREADS=2
+DropCapability=ALL
+NoNewPrivileges=true
+PodmanArgs=--memory=2g --pids-limit=256
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

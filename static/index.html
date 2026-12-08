@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcripción de audio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Transcripción de audio</h1>
+    <form id="form">
+      <label class="archivo">
+        <input type="file" id="archivo" accept=".mp3,.wav,.m4a,.ogg,.flac,.webm,.opus,.mp4" required>
+        <span id="nombre">Elegir archivo de audio…</span>
+      </label>
+      <label>Idioma
+        <select id="idioma">
+          <option value="auto">Detectar automáticamente</option>
+          <option value="es">Español</option><option value="en">Inglés</option>
+          <option value="fr">Francés</option><option value="de">Alemán</option>
+          <option value="it">Italiano</option><option value="pt">Portugués</option>
+          <option value="ca">Catalán</option><option value="nl">Neerlandés</option>
+          <option value="ja">Japonés</option><option value="zh">Chino</option>
+          <option value="ru">Ruso</option>
+        </select>
+      </label>
+      <button type="submit" id="enviar">Transcribir</button>
+    </form>
+    <p id="estado" role="status" hidden></p>
+    <progress id="barra" max="1" value="0" hidden></progress>
+    <section id="resultado" hidden>
+      <textarea id="texto" readonly rows="14"></textarea>
+      <div class="acciones">
+        <button type="button" id="copiar">Copiar</button>
+        <a id="descargar" class="boton" download>Descargar .txt</a>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

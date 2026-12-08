@@ -1,0 +1,12 @@
+body{font:16px system-ui,sans-serif;background:#f4f5f7;color:#1c1e21;margin:0}
+main{max-width:720px;margin:2rem auto;padding:0 1rem}
+form{display:grid;gap:1rem;background:#fff;padding:1.25rem;border-radius:10px;box-shadow:0 1px 3px #0002}
+.archivo{border:2px dashed #9aa;padding:1rem;border-radius:8px;cursor:pointer;display:block;text-align:center}
+.archivo input{display:none}
+select,button,.boton{font:inherit;padding:.6rem 1rem;border-radius:6px;border:1px solid #889;background:#fff}
+button,.boton{background:#2557d6;color:#fff;border-color:#2557d6;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5;cursor:default}
+progress{width:100%;margin-top:1rem}
+textarea{width:100%;box-sizing:border-box;margin-top:1rem;padding:.75rem;font:inherit;border-radius:8px}
+.acciones{display:flex;gap:.5rem;margin-top:.5rem}
+#estado.error{color:#b00020}
